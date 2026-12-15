@@ -1,27 +1,29 @@
-# 基于SpringBoot+Vue3的个性化在线学习系统
+# 基于SpringBoot+Vue的个性化在线学习系统
 
-![Spring Boot](https://img.shields.io/badge/-Spring%20Boot-6DB33F?style=flat-square&logo=spring-boot&logoColor=white) ![Vue3](https://img.shields.io/badge/-Vue3-grey?style=flat-square) ![ElementPlus](https://img.shields.io/badge/-ElementPlus-grey?style=flat-square) ![MySQL](https://img.shields.io/badge/-MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white) 
+![Spring Boot](https://img.shields.io/badge/-Spring%20Boot-6DB33F?style=flat-square&logo=spring-boot&logoColor=white) ![Vue3](https://img.shields.io/badge/-Vue3-grey?style=flat-square) ![MySQL](https://img.shields.io/badge/-MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white) ![MyBatis](https://img.shields.io/badge/-MyBatis-000000?style=flat-square&logo=mybatis&logoColor=white) 
 
 ## 项目介绍
 
-一个功能完善的个性化在线学习系统，面向学生、教师和管理员三种角色，提供智能化的在线学习体验。系统集成了AI学习助手，能根据学生的学习情况提供个性化推荐和辅导。
+本系统是一款面向高校及职业教育场景的个性化在线学习管理平台，针对传统在线教学资源分散、学习进度难以量化跟踪、课后作业测验批改繁琐以及缺乏个性化辅导指引等痛点，将树形课程体系与章节学习、多媒体教学资源、在线作业与自动评分测验、学习计划跟踪、课程评论讨论以及 AI 智能辅导整合于统一前后端分离工程中，构建“选课学习—资源练习—测评反馈—智能推荐”的教学闭环。
 
-## 功能模块
+系统采用 SpringBoot + Vue3 前后端分离架构，依托 JWT 实现学生、教师与管理员三类角色的权限隔离与协同操作；支持学习进度实时记录、测验自动阅卷评分、课程个性化推荐及 ECharts 学习看板可视化分析，适合作为毕业设计、课程设计与智慧教育信息化实践参考。
 
-- **课程管理**：支持课程的创建、编辑、章节管理，学生可浏览课程列表并进行报名学习
-- **在线测验**：教师可创建测验和题目，学生在线答题并自动批改评分
-- **作业系统**：教师布置作业，学生提交作业，教师在线批改打分
-- **学习资源**：支持多种类型资源（文档、视频、音频等）的上传、预览和下载
-- **学习统计**：可视化展示学习进度、成绩分布、课程完成度等数据
-- **AI学习助手**：集成通义千问AI，提供智能学习辅导和问答
-- **学习计划**：学生可制定个性化学习计划，跟踪执行进度
-- **用户管理**：管理员可管理用户信息、角色权限和系统数据
-- **分类管理**：管理员对课程分类进行维护
+## 主要功能模块
+
+- **多角色认证与平台用户管理**：支持学生、教师与管理员通过 JWT 令牌安全登录，管理员在后台统一管理全站用户账号、角色权限与基础信息
+- **课程体系与章节大纲学习**：支持多级树形课程分类管理与课程发布上下架，教师可编排多级教学章节，学生按分类检索课程并加入我的课程学习
+- **多媒体学习资源上传与共享**：支持教师上传文档、视频、音频等多种教学资源并关联至课程章节，学生可在学习资源中心在线预览与下载复习
+- **在线作业布置与批改反馈**：教师可针对课程发布作业任务与截止要求，学生在线提交作业内容及附件，教师在后台逐一评阅打分并反馈评语
+- **在线测验组卷与自动评分**：教师可创建测验题库并组卷发布，学生在线限时作答提交后由系统自动核验客观题得分并展示详细测验结果
+- **学习计划制定与进度追踪**：支持学生创建个人阶段性学习计划与目标任务，系统自动记录各章节学习完成度并实时更新课程整体学习进度
+- **课程评论与学习社区讨论**：提供课程评价打分与课堂讨论区互动能力，支持师生围绕课程难点发帖答疑与交流心得，营造活跃线上学习氛围
+- **AI 学习助手与个性化推荐**：集成 AI 智能问答对话模块并结合学生历史选课与学习进度生成个性化课程推荐，提升自主学习效率
+- **教学数据概览与可视化分析**：基于 ECharts 在仪表盘集中展示平台课程规模、学生学习进度、作业测验成绩分布及活跃统计指标
 
 ## 技术架构
 
-- **后端**：Spring Boot 2.4.0 + MyBatis-Plus 3.4.1 + JWT 认证
-- **前端**：Vue 3.5 + Element Plus 2.4 + Vite 7 + ECharts 6 + Pinia
+- **后端**：Spring Boot 2.4.0 + MyBatis-Plus + MyBatis-Plus Join + JWT + Hutool + Lombok
+- **前端**：Vue 3 + TypeScript + Vue Router + Pinia + Element Plus + ECharts + Axios + Vite
 - **数据库**：MySQL 8.0
 
 <!-- screenshots-start -->
@@ -43,13 +45,15 @@
 
 <img src="https://fanhua-yingcai.oss-cn-shanghai.aliyuncs.com/AutoUpload/screenshots/personalized_learning/08-%E7%AE%A1%E7%90%86%E5%90%8E%E5%8F%B0%E7%94%A8%E6%88%B7%E7%AE%A1%E7%90%86.png" alt="08-管理后台用户管理" width="600" />
 
-<img src="https://fanhua-yingcai.oss-cn-shanghai.aliyuncs.com/AutoUpload/screenshots/personalized_learning/UML%E5%9B%BE%E5%88%97%E8%A1%A8.png" alt="UML图列表" width="600" />
-
 <img src="https://fanhua-yingcai.oss-cn-shanghai.aliyuncs.com/AutoUpload/screenshots/personalized_learning/%E8%AE%BA%E6%96%87%E5%9B%BE1.png" alt="论文图1" width="600" />
 
 <img src="https://fanhua-yingcai.oss-cn-shanghai.aliyuncs.com/AutoUpload/screenshots/personalized_learning/%E8%AE%BA%E6%96%87%E5%9B%BE2.png" alt="论文图2" width="600" />
 
+<img src="https://fanhua-yingcai.oss-cn-shanghai.aliyuncs.com/AutoUpload/screenshots/personalized_learning/UML%E5%9B%BE%E5%88%97%E8%A1%A8.png" alt="UML图列表" width="600" />
+
 <!-- screenshots-end -->
+
+---
 
 ## 接毕业设计和论文
 
